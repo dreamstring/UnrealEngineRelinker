@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net9.0-windows</TargetFramework>
+<UseWPF>true</UseWPF>
+<OutputType>WinExe</OutputType>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+<ApplicationManifest>app.manifest</ApplicationManifest>
+<AssemblyName>UnrealEngineRelinker</AssemblyName>
+<ApplicationIcon>UEIndex.ico</ApplicationIcon>
+<Version>1.0.0</Version>
+<Title>UE 引擎索引修复</Title>
+<AssemblyTitle>UE 引擎索引修复</AssemblyTitle>
+<Description>UE 引擎索引修复</Description>
+<Product>UE 引擎索引修复</Product>
+<PublishSingleFile>true</PublishSingleFile>
+<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+<SelfContained>true</SelfContained>
+<DebugType>none</DebugType></PropertyGroup>
+<ItemGroup>
+<Resource Include="UEIndex.ico" /></ItemGroup></Project>
