@@ -2,9 +2,11 @@
 
 把装有 Unreal Engine 的移动硬盘接到另一台电脑，Epic Games Launcher 却提示重新安装？只要硬盘上的安装清单完整，这个工具就能帮你把符合条件的引擎版本登记到当前电脑，省去挪动文件和重新下载的步骤。
 
-**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.1/UnrealEngineRelinker.exe)**
+**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.2/UnrealEngineRelinker.exe)**
 
 ![扫描示例，已勾选 UE 5.8 和 5.7，点击右下角的一键修复即可批量登记](docs/scan.png)
+
+图中 UE 5.8 和 5.7 的「可修复」状态为批量操作示例。
 
 ## 第一次使用
 
@@ -14,7 +16,7 @@
 4. 切到「可修复」，核对版本和路径，勾选需要登记的版本。等下载、更新结束，从系统托盘退出 Epic，再点击「一键修复」。
 5. 重新打开 Epic，确认对应版本出现「启动」按钮。下次换到另一台电脑，在那台电脑上重复以上步骤。
 
-**随盘携带**　把程序放在移动盘根目录，打开时会优先寻找同盘的 `Epic Games` 文件夹。每台电脑可以使用不同盘符，建议同一台电脑保持盘符固定。使用期间不要拔盘。
+**随盘携带**　工具会在每台电脑上分别记住上次扫到引擎的目录，下次启动自动扫描。硬盘没接时会保留原路径，接入后点击「扫描目录」即可。首次使用时，把程序放在移动盘根目录会优先寻找同盘的 `Epic Games` 文件夹。每台电脑可以使用不同盘符，建议同一台电脑保持盘符固定。使用期间不要拔盘。
 
 ## 为什么有些版本不能修复？
 

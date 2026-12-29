@@ -57,6 +57,7 @@ public partial class RepairWindow : Window
         var portable = Path.Combine(Path.GetPathRoot(home) ?? home, "Epic Games");
         Folder.Text = Directory.Exists(Path.Combine(home, "Engine", "Build")) || Path.GetFileName(Path.TrimEndingDirectorySeparator(home)).Equals("Epic Games", StringComparison.OrdinalIgnoreCase)
          ? home : Directory.Exists(portable) ? portable : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Epic Games");
+        Folder.Text = LastFolder() ?? Folder.Text;
         Folder.TextChanged += (_, _) => { selected.Clear(); rows.Clear(); Render(); Empty.Text = "按回车或点击扫描目录"; };
         Folder.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await Run(false); };
         Loaded += async (_, _) => { await Run(false); timer.Tick += async (_, _) => await RefreshQueue(); timer.Start(); };
@@ -89,7 +90,7 @@ public partial class RepairWindow : Window
     async void Scan(object s, RoutedEventArgs e) => await Run(false);
     async void Browse(object s, RoutedEventArgs e)
     {
-        var d = new OpenFolderDialog { Title = "选择 UE 安装目录或上级文件夹", InitialDirectory = Folder.Text };
+        var d = new OpenFolderDialog { Title = "选择 UE 安装目录或上级文件夹", InitialDirectory = Directory.Exists(Folder.Text) ? Folder.Text : null };
         if (d.ShowDialog(this) == true)
         {
             Folder.Text = d.FolderName;
@@ -111,6 +112,40 @@ public partial class RepairWindow : Window
         Hint.Text = selected.Count == 0 ? "已登记和安装中的版本会自动跳过。" : "索引将自动备份。点击修复后请退出 Epic。";
         Fix.IsEnabled = !busy && selected.Count > 0;
     }
+    static readonly string LastFolderFile = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "UnrealEngineRelinker", "last-folder.txt");
+
+    static string? LastFolder()
+    {
+        try
+        {
+            if (!File.Exists(LastFolderFile)) return null;
+            var folder = File.ReadAllText(LastFolderFile).Trim();
+            return Path.IsPathFullyQualified(folder) ? folder : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    static void RememberFolder(string folder)
+    {
+        try
+        {
+            var path = Path.GetFullPath(folder);
+            if (LastFolder() == path) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(LastFolderFile)!);
+            File.WriteAllText(LastFolderFile, path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            // 保存偏好失败不应中断扫描或修复。
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
+    }
+
     void LoadLogo()
     {
         logo = null;
@@ -470,7 +505,7 @@ public partial class RepairWindow : Window
         {
             var root = Folder.Text.Trim().Trim('"');
             if (!Directory.Exists(root))
-                throw new Exception("请选择有效的引擎文件夹。");
+                throw new Exception("目录不可用，请连接移动硬盘后重新扫描，或选择其他目录。");
             if (write && EpicLauncherIndexRepair.Running)
             {
                 waiting = true;
@@ -511,6 +546,7 @@ public partial class RepairWindow : Window
                 if (closed)
                     return;
             }
+            if (found.Count > 0) RememberFolder(root);
             rows = found;
             selected.Clear();
             foreach (var r in rows)
