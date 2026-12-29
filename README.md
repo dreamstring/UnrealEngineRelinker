@@ -2,7 +2,7 @@
 
 把装有 Unreal Engine 的移动硬盘接到另一台电脑，Epic Games Launcher 却提示重新安装？只要硬盘上的安装清单完整，这个工具就能帮你把符合条件的引擎版本登记到当前电脑，省去挪动文件和重新下载的步骤。
 
-**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.0/UnrealEngineRelinker.exe)**
+**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.1/UnrealEngineRelinker.exe)**
 
 ![扫描示例，已勾选 UE 5.8 和 5.7，点击右下角的一键修复即可批量登记](docs/scan.png)
 

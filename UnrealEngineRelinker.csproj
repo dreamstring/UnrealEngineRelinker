@@ -8,7 +8,7 @@
 <ApplicationManifest>app.manifest</ApplicationManifest>
 <AssemblyName>UnrealEngineRelinker</AssemblyName>
 <ApplicationIcon>UEIndex.ico</ApplicationIcon>
-<Version>1.0.0</Version>
+<Version>1.0.1</Version>
 <Title>UE 引擎索引修复</Title>
 <AssemblyTitle>UE 引擎索引修复</AssemblyTitle>
 <Description>UE 引擎索引修复</Description>
