@@ -1,10 +1,10 @@
-# UnrealEngineRelinker · UE 引擎索引修复
+# UE 引擎索引修复（UnrealEngineRelinker）
 
-把装有 Unreal Engine 的移动硬盘从家里带到工作室，换台电脑后，Epic Games Launcher 里只剩下「安装」按钮？这个工具可以读取盘上已有的安装清单，把缺失的 UE 版本登记到当前电脑的启动器里。
+把装有 Unreal Engine 的移动硬盘接到另一台电脑，Epic Games Launcher 却提示重新安装？只要硬盘上的安装清单完整，这个工具就能帮你把符合条件的引擎版本登记到当前电脑，省去挪动文件和重新下载的步骤。
 
-**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.0/UnrealEngineRelinker.exe)** · [版本说明和 SHA256 校验值](https://github.com/dreamstring/UnrealEngineRelinker/releases/tag/v1.0.0)
+**[下载 Windows x64 单文件版](https://github.com/dreamstring/UnrealEngineRelinker/releases/download/v1.0.0/UnrealEngineRelinker.exe)**
 
-免安装，已包含 .NET 运行环境。只修改当前用户的 Epic 安装索引，保留硬盘上的引擎文件。工具不会下载引擎，也不能补齐缺失的文件。
+![扫描示例，已勾选 UE 5.8 和 5.7，点击右下角的一键修复即可批量登记](docs/scan.png)
 
 ## 第一次使用
 

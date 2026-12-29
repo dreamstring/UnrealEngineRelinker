@@ -107,7 +107,7 @@ public partial class RepairWindow : Window
     }
     void SummaryText()
     {
-        Summary.Text = $"可修复 {rows.Count(r => r.Entry != null)} 项    ·    已选 {selected.Count} 项";
+        Summary.Text = $"可修复 {rows.Count(r => r.Entry != null)} 项        已选 {selected.Count} 项";
         Hint.Text = selected.Count == 0 ? "已登记和安装中的版本会自动跳过。" : "索引将自动备份。点击修复后请退出 Epic。";
         Fix.IsEnabled = !busy && selected.Count > 0;
     }
